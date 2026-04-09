@@ -15,7 +15,7 @@ export default function SettingsScreen() {
   const haptic = useHaptic();
   const {
     isConnected, isScanning, scanAndConnect, disconnectDevice,
-    settings, updateSettings,
+    settings, updateSettings, bleError,
   } = useTherapy();
 
   const [modalVisible, setModalVisible] = useState(false);
@@ -63,6 +63,7 @@ export default function SettingsScreen() {
     statusRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
     statusDot: { width: 8, height: 8, borderRadius: 4 },
     statusText: { fontSize: 12, fontWeight: '500' },
+    bleErrorText: { fontSize: 11, color: '#ef4444', paddingHorizontal: 20, paddingBottom: 12 },
     btActions: { flexDirection: 'row', gap: 12, paddingHorizontal: 20, paddingBottom: 20 },
     btBtn: { flex: 1, paddingVertical: 12, borderRadius: 10, alignItems: 'center' },
     btBtnSecondary: { backgroundColor: c.elevated },
@@ -135,6 +136,7 @@ export default function SettingsScreen() {
             </View>
           </View>
           <View style={ds.divider} />
+          {bleError && <Text style={ds.bleErrorText}>{bleError}</Text>}
           <View style={ds.btActions}>
             <Pressable
               onPress={disconnectDevice} disabled={!isConnected}

@@ -51,11 +51,24 @@
             "backgroundColor": "#101c22"
           }
         }
+      ],
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "neverForLocation": false
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "cc82db70-33b6-43fb-80b0-d52f2ed67b38"
+      }
     }
   }
 }

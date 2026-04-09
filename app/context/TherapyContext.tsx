@@ -1,15 +1,18 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { Platform, PermissionsAndroid, Alert } from 'react-native';
 import { BleManager, Device } from 'react-native-ble-plx';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { encode } from 'base-64';
 
 const SERVICE_UUID = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const RX_UUID = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+const DEVICE_NAME = 'TENS_ESP32';
+const SCAN_TIMEOUT_MS = 15000;
 
 // ── Types ──
 export type SessionRecord = {
   id: string;
-  startedAt: string;   // ISO date
+  startedAt: string;
   durationSecs: number;
   avgIntensityPct: number;
   maxIntensityPct: number;
@@ -24,28 +27,24 @@ type Settings = {
 };
 
 type TherapyContextType = {
-  // BLE
   device: Device | null;
   isConnected: boolean;
   isScanning: boolean;
+  bleError: string | null;
   scanAndConnect: () => void;
   disconnectDevice: () => void;
-  // TENS
   tensActive: boolean;
   sessionActive: boolean;
   motorsActive: boolean;
   intensity: number;
   pulseMode: number;
-  // Actions
   toggleTens: (active: boolean) => void;
   toggleMotors: (active: boolean) => void;
   setIntensityLevel: (level: number) => void;
   setPulseModeLevel: (mode: number) => void;
   endSession: () => void;
-  // Settings
   settings: Settings;
   updateSettings: (s: Partial<Settings>) => void;
-  // Sessions
   sessions: SessionRecord[];
   clearSessions: () => void;
 };
@@ -69,10 +68,53 @@ try {
   console.warn('BLE Native Module not found! Running in Mock Mode (Expo Go).');
 }
 
+// ── Request Android BLE permissions ──
+async function requestBlePermissions(): Promise<boolean> {
+  if (Platform.OS === 'ios') return true;
+
+  const apiLevel = Platform.Version;
+
+  if (typeof apiLevel === 'number' && apiLevel >= 31) {
+    // Android 12+ (API 31+)
+    const result = await PermissionsAndroid.requestMultiple([
+      PermissionsAndroid.PERMISSIONS.BLUETOOTH_SCAN,
+      PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT,
+      PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+    ]);
+    const allGranted =
+      result[PermissionsAndroid.PERMISSIONS.BLUETOOTH_SCAN] === PermissionsAndroid.RESULTS.GRANTED &&
+      result[PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT] === PermissionsAndroid.RESULTS.GRANTED &&
+      result[PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION] === PermissionsAndroid.RESULTS.GRANTED;
+
+    if (!allGranted) {
+      Alert.alert(
+        'Permisos requeridos',
+        'Neckly necesita permisos de Bluetooth y Ubicación para buscar el dispositivo TENS.',
+      );
+    }
+    return allGranted;
+  } else {
+    // Android 11 and below
+    const granted = await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+      {
+        title: 'Permiso de ubicación',
+        message: 'Neckly necesita acceso a la ubicación para buscar dispositivos Bluetooth.',
+        buttonPositive: 'Aceptar',
+      },
+    );
+    if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+      Alert.alert('Permiso denegado', 'No se puede buscar dispositivos sin el permiso de ubicación.');
+    }
+    return granted === PermissionsAndroid.RESULTS.GRANTED;
+  }
+}
+
 export const TherapyProvider = ({ children }: { children: React.ReactNode }) => {
   const [device, setDevice] = useState<Device | null>(null);
   const [isConnected, setIsConnected] = useState(false);
   const [isScanning, setIsScanning] = useState(false);
+  const [bleError, setBleError] = useState<string | null>(null);
 
   const [tensActive, setTensActive] = useState(false);
   const [sessionActive, setSessionActive] = useState(false);
@@ -83,10 +125,10 @@ export const TherapyProvider = ({ children }: { children: React.ReactNode }) => 
   const [settings, setSettings] = useState<Settings>(defaultSettings);
   const [sessions, setSessions] = useState<SessionRecord[]>([]);
 
-  // ── Session tracking refs (don't trigger re-renders) ──
   const sessionStart = useRef<Date | null>(null);
   const intensitySamples = useRef<number[]>([]);
   const sampleInterval = useRef<ReturnType<typeof setInterval> | null>(null);
+  const scanTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // ── Load persisted data ──
   useEffect(() => {
@@ -124,11 +166,12 @@ export const TherapyProvider = ({ children }: { children: React.ReactNode }) => 
     persistSessions([]);
   };
 
-  // ── BLE ──
+  // ── BLE write ──
   const sendCommand = async (cmd: string) => {
     if (device && isConnected && manager) {
       try {
-        await manager.writeCharacteristicWithoutResponseForDevice(
+        // ESP32 RX characteristic uses PROPERTY_WRITE (with response)
+        await manager.writeCharacteristicWithResponseForDevice(
           device.id, SERVICE_UUID, RX_UUID, encode(cmd),
         );
       } catch (err) {
@@ -141,7 +184,6 @@ export const TherapyProvider = ({ children }: { children: React.ReactNode }) => 
   const startRecording = () => {
     sessionStart.current = new Date();
     intensitySamples.current = [intensity];
-    // Sample intensity every 2 seconds while therapy runs
     sampleInterval.current = setInterval(() => {
       intensitySamples.current.push(intensity);
     }, 2000);
@@ -152,12 +194,11 @@ export const TherapyProvider = ({ children }: { children: React.ReactNode }) => 
       clearInterval(sampleInterval.current);
       sampleInterval.current = null;
     }
-
     const start = sessionStart.current;
     if (!start) return;
 
     const durationSecs = Math.round((Date.now() - start.getTime()) / 1000);
-    if (durationSecs < 3) return; // Ignore accidental taps
+    if (durationSecs < 3) return;
 
     const samples = intensitySamples.current;
     const avgRaw = samples.reduce((a, b) => a + b, 0) / (samples.length || 1);
@@ -175,7 +216,6 @@ export const TherapyProvider = ({ children }: { children: React.ReactNode }) => 
     const updated = [record, ...sessions];
     setSessions(updated);
     persistSessions(updated);
-
     sessionStart.current = null;
     intensitySamples.current = [];
   };
@@ -183,7 +223,6 @@ export const TherapyProvider = ({ children }: { children: React.ReactNode }) => 
   // ── TENS actions ──
   const toggleTens = (active: boolean) => {
     if (active && !sessionActive) {
-      // First start → begin session
       startRecording();
       setSessionActive(true);
     }
@@ -192,10 +231,8 @@ export const TherapyProvider = ({ children }: { children: React.ReactNode }) => 
   };
 
   const endSession = () => {
-    // Stop TENS
     setTensActive(false);
     sendCommand('T0');
-    // Record the session
     stopRecording();
     setSessionActive(false);
   };
@@ -218,44 +255,117 @@ export const TherapyProvider = ({ children }: { children: React.ReactNode }) => 
     sendCommand(`P${mode}`);
   };
 
-  // ── BLE scanning ──
-  const scanAndConnect = () => {
-    if (!manager) { console.warn('BLE Mock: no native module.'); return; }
+  // ── BLE scanning with permissions ──
+  const scanAndConnect = async () => {
+    setBleError(null);
+
+    if (!manager) {
+      const msg = 'Bluetooth no disponible. ¿Estás usando Expo Go? Necesitas un build nativo.';
+      setBleError(msg);
+      Alert.alert('BLE no disponible', msg);
+      return;
+    }
+
+    // Check BLE state
+    const state = await manager.state();
+    if (state !== 'PoweredOn') {
+      const msg = 'Bluetooth está apagado. Actívalo en los ajustes del dispositivo.';
+      setBleError(msg);
+      Alert.alert('Bluetooth apagado', msg);
+      return;
+    }
+
+    // Request permissions
+    const hasPermission = await requestBlePermissions();
+    if (!hasPermission) {
+      setBleError('Permisos de Bluetooth denegados.');
+      return;
+    }
+
+    // Start scanning
     setIsScanning(true);
-    manager.startDeviceScan(null, null, (error, scannedDevice) => {
-      if (error) { console.warn(error); setIsScanning(false); return; }
-      if (scannedDevice?.name === 'TENS_ESP32') {
-        manager!.stopDeviceScan();
-        setIsScanning(false);
-        connectToDevice(scannedDevice);
+    console.log('BLE: Iniciando escaneo...');
+
+    manager.startDeviceScan(
+      null, // No filter by UUID — ESP32 may not advertise it
+      { allowDuplicates: false },
+      (error, scannedDevice) => {
+        if (error) {
+          console.warn('BLE Scan Error:', error);
+          setBleError(`Error de escaneo: ${error.message}`);
+          setIsScanning(false);
+          return;
+        }
+
+        console.log(`BLE: Dispositivo encontrado: ${scannedDevice?.name ?? scannedDevice?.localName ?? 'sin nombre'} (${scannedDevice?.id})`);
+
+        const name = scannedDevice?.name ?? scannedDevice?.localName;
+        if (name === DEVICE_NAME) {
+          console.log('BLE: ¡TENS_ESP32 encontrado! Conectando...');
+          manager!.stopDeviceScan();
+          if (scanTimeout.current) { clearTimeout(scanTimeout.current); scanTimeout.current = null; }
+          setIsScanning(false);
+          connectToDevice(scannedDevice!);
+        }
+      },
+    );
+
+    // Timeout
+    scanTimeout.current = setTimeout(() => {
+      manager?.stopDeviceScan();
+      setIsScanning(false);
+      if (!isConnected) {
+        const msg = `No se encontró "${DEVICE_NAME}" en ${SCAN_TIMEOUT_MS / 1000}s. Verifica que el ESP32 esté encendido.`;
+        setBleError(msg);
+        Alert.alert('Dispositivo no encontrado', msg);
       }
-    });
-    setTimeout(() => { manager?.stopDeviceScan(); setIsScanning(false); }, 10000);
+    }, SCAN_TIMEOUT_MS);
   };
 
   const connectToDevice = async (d: Device) => {
     try {
-      const c = await d.connect();
-      setDevice(c);
-      await c.discoverAllServicesAndCharacteristics();
+      console.log('BLE: Conectando a', d.id);
+      const connected = await d.connect({ timeout: 10000 });
+      setDevice(connected);
+
+      console.log('BLE: Descubriendo servicios...');
+      await connected.discoverAllServicesAndCharacteristics();
+
       setIsConnected(true);
-      manager?.onDeviceDisconnected(d.id, () => { setIsConnected(false); setDevice(null); });
-    } catch (e) {
-      console.log('FAILED TO CONNECT', e);
+      setBleError(null);
+      console.log('BLE: ¡Conectado exitosamente!');
+
+      manager?.onDeviceDisconnected(d.id, (error) => {
+        console.log('BLE: Dispositivo desconectado', error?.message);
+        setIsConnected(false);
+        setDevice(null);
+        setTensActive(false);
+      });
+    } catch (e: any) {
+      const msg = `Error al conectar: ${e?.message ?? 'desconocido'}`;
+      console.error('BLE:', msg);
+      setBleError(msg);
+      Alert.alert('Error de conexión', msg);
     }
   };
 
   const disconnectDevice = async () => {
-    if (device && manager) {
-      await manager.cancelDeviceConnection(device.id);
+    try {
+      if (device && manager) {
+        await manager.cancelDeviceConnection(device.id);
+      }
+    } catch (e) {
+      console.warn('BLE disconnect error:', e);
+    } finally {
       setIsConnected(false);
       setDevice(null);
+      setTensActive(false);
     }
   };
 
   return (
     <TherapyContext.Provider value={{
-      device, isConnected, isScanning, scanAndConnect, disconnectDevice,
+      device, isConnected, isScanning, bleError, scanAndConnect, disconnectDevice,
       tensActive, sessionActive, motorsActive, intensity, pulseMode,
       toggleTens, toggleMotors, setIntensityLevel, setPulseModeLevel, endSession,
       settings, updateSettings,
