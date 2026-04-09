@@ -1,0 +1,55 @@
+# Dependencias
+app/node_modules/
+
+# Expo
+app/.expo/
+app/dist/
+app/web-build/
+app/expo-env.d.ts
+
+# Native (generados por prebuild)
+app/android/
+app/ios/
+
+# Kotlin
+app/.kotlin/
+
+# Metro
+app/.metro-health-check*
+
+# Build outputs
+*.apk
+*.aab
+*.ipa
+
+# Keystores y certificados
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# Debug logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Env
+.env
+.env*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
