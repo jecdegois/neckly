@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Session History</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                        "card-dark": "#1c2327",
+                        "card-highlight": "#283339",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 flex flex-col min-h-screen selection:bg-primary/30">
+<header class="flex items-center justify-between px-6 py-5 pt-8 z-10 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<h1 class="text-xl font-bold text-slate-900 dark:text-white">Session History</h1>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center h-10 w-10 rounded-full bg-slate-200 dark:bg-card-highlight text-slate-700 dark:text-white hover:bg-slate-300 dark:hover:bg-card-dark transition-colors">
+<span class="material-symbols-outlined">calendar_month</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col w-full max-w-md mx-auto px-6 pb-6 relative overflow-y-auto">
+<div class="mb-8 w-full bg-gradient-to-br from-card-highlight to-card-dark rounded-2xl p-6 shadow-lg border border-white/5 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+<div class="flex flex-col gap-1 relative z-10">
+<span class="text-slate-400 text-xs font-semibold uppercase tracking-wider">This Week</span>
+<div class="flex items-end gap-3 mt-1">
+<span class="text-4xl font-bold text-white">4h 25m</span>
+<span class="text-sm font-medium text-emerald-400 mb-1.5 flex items-center">
+<span class="material-symbols-outlined text-base mr-0.5">trending_up</span>
+                        +12%
+                    </span>
+</div>
+<p class="text-slate-400 text-sm mt-1">Total therapy time</p>
+</div>
+<div class="mt-6 flex gap-2 h-16 items-end justify-between">
+<div class="w-full flex justify-between items-end gap-2 h-full">
+<div class="w-full bg-card-highlight/50 rounded-t-sm h-[30%] hover:bg-primary/50 transition-colors"></div>
+<div class="w-full bg-card-highlight/50 rounded-t-sm h-[50%] hover:bg-primary/50 transition-colors"></div>
+<div class="w-full bg-card-highlight/50 rounded-t-sm h-[40%] hover:bg-primary/50 transition-colors"></div>
+<div class="w-full bg-card-highlight/50 rounded-t-sm h-[70%] hover:bg-primary/50 transition-colors"></div>
+<div class="w-full bg-primary rounded-t-sm h-[85%] shadow-[0_0_10px_rgba(19,164,236,0.3)]"></div>
+<div class="w-full bg-card-highlight/50 rounded-t-sm h-[20%] hover:bg-primary/50 transition-colors"></div>
+<div class="w-full bg-card-highlight/50 rounded-t-sm h-[0%]"></div>
+</div>
+</div>
+<div class="flex justify-between mt-2 text-[10px] text-slate-500 font-medium uppercase">
+<span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h2 class="text-slate-300 text-sm font-semibold mb-1 px-1">Recent Sessions</h2>
+<div class="bg-card-dark border border-card-highlight rounded-xl p-4 flex items-center gap-4 hover:border-primary/30 transition-colors group cursor-pointer">
+<div class="flex flex-col min-w-[60px]">
+<span class="text-white font-bold text-lg">Today</span>
+<span class="text-slate-500 text-xs">09:42 AM</span>
+</div>
+<div class="h-8 w-px bg-card-highlight mx-2"></div>
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="text-slate-300 text-sm font-medium">Upper Back</span>
+<span class="text-primary text-xs font-bold bg-primary/10 px-2 py-0.5 rounded-full">25 min</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-slate-500">bolt</span>
+<span class="text-xs text-slate-400">Avg. 45%</span>
+</div>
+<svg class="w-16 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 64 24">
+<path d="M0 20 C5 20, 10 10, 15 12 C20 14, 25 8, 30 8 C35 8, 40 16, 45 14 C50 12, 55 4, 64 4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-600 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="bg-card-dark border border-card-highlight rounded-xl p-4 flex items-center gap-4 hover:border-primary/30 transition-colors group cursor-pointer">
+<div class="flex flex-col min-w-[60px]">
+<span class="text-white font-bold text-lg">Yesterday</span>
+<span class="text-slate-500 text-xs">06:15 PM</span>
+</div>
+<div class="h-8 w-px bg-card-highlight mx-2"></div>
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="text-slate-300 text-sm font-medium">Lower Back</span>
+<span class="text-slate-400 text-xs font-medium bg-card-highlight px-2 py-0.5 rounded-full">15 min</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-slate-500">bolt</span>
+<span class="text-xs text-slate-400">Avg. 60%</span>
+</div>
+<svg class="w-16 h-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 64 24">
+<path d="M0 18 C8 18, 12 14, 18 14 C24 14, 28 6, 34 8 C40 10, 44 12, 50 10 C56 8, 60 4, 64 2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-600 group-hover:text-white transition-colors">chevron_right</span>
+</div>
+<div class="bg-card-dark border border-card-highlight rounded-xl p-4 flex items-center gap-4 hover:border-primary/30 transition-colors group cursor-pointer">
+<div class="flex flex-col min-w-[60px]">
+<span class="text-white font-bold text-lg">Oct 24</span>
+<span class="text-slate-500 text-xs">08:00 AM</span>
+</div>
+<div class="h-8 w-px bg-card-highlight mx-2"></div>
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="text-slate-300 text-sm font-medium">Shoulder</span>
+<span class="text-slate-400 text-xs font-medium bg-card-highlight px-2 py-0.5 rounded-full">20 min</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-slate-500">bolt</span>
+<span class="text-xs text-slate-400">Avg. 35%</span>
+</div>
+<svg class="w-16 h-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 64 24">
+<path d="M0 22 C10 22, 15 18, 20 18 C25 18, 30 14, 35 16 C40 18, 45 14, 50 14 C55 14, 60 10, 64 10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-600 group-hover:text-white transition-colors">chevron_right</span>
+</div>
+<div class="bg-card-dark border border-card-highlight rounded-xl p-4 flex items-center gap-4 hover:border-primary/30 transition-colors group cursor-pointer">
+<div class="flex flex-col min-w-[60px]">
+<span class="text-white font-bold text-lg">Oct 22</span>
+<span class="text-slate-500 text-xs">09:15 PM</span>
+</div>
+<div class="h-8 w-px bg-card-highlight mx-2"></div>
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="text-slate-300 text-sm font-medium">Leg Recovery</span>
+<span class="text-slate-400 text-xs font-medium bg-card-highlight px-2 py-0.5 rounded-full">30 min</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-slate-500">bolt</span>
+<span class="text-xs text-slate-400">Avg. 55%</span>
+</div>
+<svg class="w-16 h-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 64 24">
+<path d="M0 16 C5 16, 10 12, 15 12 C20 12, 25 8, 30 10 C35 12, 40 8, 45 6 C50 4, 55 8, 64 8" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-600 group-hover:text-white transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="mt-8 mb-4 flex justify-center">
+<button class="text-primary text-sm font-semibold flex items-center gap-1 hover:text-primary/80 transition-colors">
+                View Older Sessions
+                <span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+</div>
+</main>
+<nav class="flex gap-2 border-t border-[#283339] bg-[#1c2327] px-4 pb-6 pt-3 sticky bottom-0 z-50">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#9db0b9] hover:text-white transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">home</span>
+</div>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-primary" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined fill-1">monitoring</span>
+</div>
+<span class="text-[10px] font-bold">History</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#9db0b9] hover:text-white transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">person</span>
+</div>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+
+</body></html>

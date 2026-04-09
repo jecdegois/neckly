@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings and Connectivity</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                        "card-dark": "#1c2327",
+                        "card-highlight": "#283339",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }.toggle-checkbox:checked {
+            right: 0;
+            border-color: #13a4ec;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #13a4ec;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 flex flex-col min-h-screen selection:bg-primary/30">
+<header class="flex items-center justify-between px-6 py-5 pt-8 z-10">
+<button class="flex items-center justify-center h-10 w-10 -ml-2 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-card-highlight transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="text-lg font-bold">Settings</span>
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+<span class="text-xs font-bold">84%</span>
+<span class="material-symbols-outlined text-[20px]">battery_5_bar</span>
+</div>
+</header>
+<main class="flex-1 flex flex-col w-full max-w-md mx-auto px-6 pb-6 relative">
+<div class="absolute top-10 left-1/2 -translate-x-1/2 w-full h-64 bg-primary/5 blur-[80px] rounded-full pointer-events-none"></div>
+<section class="mb-8 mt-2 relative z-10">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Connectivity</h2>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-2xl p-5 shadow-sm border border-slate-100 dark:border-card-highlight">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">bluetooth</span>
+</div>
+<div>
+<h3 class="font-bold text-lg leading-tight">TENS-01 Device</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+</span>
+<span class="text-xs text-green-500 font-medium">Connected</span>
+</div>
+</div>
+</div>
+</div>
+<div class="h-px bg-slate-100 dark:bg-card-highlight w-full my-4"></div>
+<div class="flex gap-3">
+<button class="flex-1 py-2.5 rounded-lg bg-slate-100 dark:bg-card-highlight text-sm font-medium hover:bg-slate-200 dark:hover:bg-[#34424a] transition-colors">
+                        Disconnect
+                    </button>
+<button class="flex-1 py-2.5 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+                        Search Devices
+                    </button>
+</div>
+</div>
+</section>
+<section class="mb-6 relative z-10">
+<h2 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-3">Session Defaults</h2>
+<div class="bg-white dark:bg-card-dark rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-card-highlight">
+<div class="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-card-highlight/50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-card-highlight flex items-center justify-center text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+</div>
+<div>
+<p class="font-medium text-sm">Auto-stop Timer</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Default: 20 mins</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</div>
+<div class="h-px bg-slate-100 dark:bg-card-highlight mx-4"></div>
+<div class="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-card-highlight/50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-card-highlight flex items-center justify-center text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<div>
+<p class="font-medium text-sm">Max Intensity Limit</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Limited to 80%</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</div>
+<div class="h-px bg-slate-100 dark:bg-card-highlight mx-4"></div>
+<div class="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-card-highlight/50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-card-highlight flex items-center justify-center text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</div>
+<div>
+<p class="font-medium text-sm">Ramp-up Time</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Slow (5s)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</div>
+</div>
+</section>
+<section class="mb-8 relative z-10">
+<h2 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-3">Preferences</h2>
+<div class="bg-white dark:bg-card-dark rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-card-highlight">
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-card-highlight flex items-center justify-center text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">vibration</span>
+</div>
+<p class="font-medium text-sm">Haptic Feedback</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-200 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-[100%] checked:-translate-x-full checked:border-primary" id="toggle1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-200 dark:bg-card-highlight cursor-pointer transition-colors duration-300" for="toggle1"></label>
+</div>
+</div>
+<div class="h-px bg-slate-100 dark:bg-card-highlight mx-4"></div>
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-card-highlight flex items-center justify-center text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</div>
+<p class="font-medium text-sm">Dark Mode</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-200 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-[100%] checked:-translate-x-full checked:border-primary" id="toggle2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-200 dark:bg-card-highlight cursor-pointer transition-colors duration-300" for="toggle2"></label>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="flex gap-2 border-t border-[#283339] bg-[#1c2327] px-4 pb-6 pt-3 sticky bottom-0 z-50">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#9db0b9] hover:text-white transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">home</span>
+</div>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#9db0b9] hover:text-white transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<span class="text-[10px] font-medium">History</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#9db0b9] hover:text-white transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">person</span>
+</div>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-primary" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined fill-1">settings</span>
+</div>
+<span class="text-[10px] font-bold">Settings</span>
+</a>
+</nav>
+
+</body></html>
